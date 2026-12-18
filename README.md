@@ -8,6 +8,67 @@ Upload a statement once. The agent extracts transactions, detects likely recover
 
 FinRights Agent helps consumers recover money from wrong charges by converting statements into verified dispute cases, complaint letters, and follow-up workflows.
 
+## What works today: Ask, with OpenUI
+
+> **Not legal advice.** The demo uses one synthetic statement (`SYN-1001`, a made-up bank and a test card pattern). Do not enter real card, account or personal details. Nothing is sent, filed or paid.
+
+Open `/statement/SYN-1001` (or the dashboard) and ask a question. Each question gets a different screen:
+
+| Question | Screen |
+|---|---|
+| What charges look wrong? | A card for each detected dispute, then the flagged transactions |
+| Why is the 1,500 fee disputable? | That dispute's card with its RBI rule, the evidence checklist and its transactions |
+| Draft the complaint | The draft letter, the evidence checklist and a send button that stays disabled |
+| Can I go to the RBI Ombudsman? | The escalation timeline: complaint date, follow-ups and the Ombudsman unlock date |
+
+**What OpenUI does here.** The model only chooses which components to show (`DisputeCard`, `TxnTable`, `EvidenceChecklist`, `LetterPreview`, `EscalationTimeline`, `ApprovalGate`, `Note`), their order, a heading and at most one note. The heading and note are picked by key from fixed FinRights text in `src/lib/openui/copy.ts`, so the model writes no sentences of its own. The components are defined once in `src/lib/openui/spec.ts` with `@openuidev/lang-core`. The server prompt comes from `library.prompt()`, and the browser renders the program with `<Renderer>` from `@openuidev/react-lang`.
+
+**What code does.** Everything with a number or a source:
+
+- `src/lib/statement/parse.ts` parses the statement text and redacts card and account numbers to the last four digits.
+- `src/lib/disputes/detect.ts` applies five fixed rules: duplicate debit, declined payment not reversed within T+5, annual fee on a lifetime-free card, late fee inside the three-day grace, and monthly autopay to check.
+- `src/lib/rules/rbi.ts` is the only source of citations: RBI circulars and master directions by name, reference number and date. It also computes the escalation dates: day 3 and day 7 follow-ups (FinRights reminders), the Ombudsman step opening on day 31 (after the 30-day reply period), and the last date at one year plus 30 days.
+- The letter is filled from a template in `src/lib/openui/facts.ts`.
+
+**Guardrails.** `POST /api/ask` validates every model program with `createParser` and FinRights' own checks before the browser sees it:
+
+- Only known components, ids and the one action are allowed.
+- The program is capped at 12,000 characters, 40 nodes and depth 6.
+- The model writes no free text. `Screen` takes a `titleKey` and `Note` a `noteKey`; anything else is rejected. So it cannot add figures, links, promises or legal advice.
+- The escalation note is chosen by code from the computed lock state, so the screen never says the Ombudsman step is open early.
+- A letter always comes with the disabled `ApprovalGate`.
+
+The only generated action, `OpenDispute`, scrolls to the dispute on the statement page. The model sees ids and kinds only: no amounts, descriptions or card digits, and the question goes inside `<untrusted>` tags. If the output is invalid or the provider fails, the page shows a code-built screen labelled **Replay**.
+
+**Run it.**
+
+```bash
+npm install
+npm run dev            # replay mode, no key needed
+```
+
+Live mode (optional, uses paid inference): set these in `.env.local`:
+
+```bash
+GENERATION_MODE=live
+THESYS_API_KEY=...
+MODEL_NAME=...
+# optional: MODEL_BASE_URL (defaults to https://api.thesys.dev/v1)
+```
+
+Checks: `npm run lint`, `npm run typecheck`, `npm test` (vitest), `npm run build`, and `npm run test:e2e` (Playwright, replay mode).
+
+**Limits, honestly.**
+
+- No upload or PDF parsing yet. The parser reads statement text, and the demo ships one synthetic statement.
+- There is no database, no auth and no email. Nothing can be sent.
+- The bank-reply state is not tracked. The timeline assumes no reply was received after the synthetic complaint date of 25 Nov 2026.
+- Rule summaries are plain-language paraphrases of the cited RBI documents. Check the current text on rbi.org.in before relying on them. The source links go to RBI index pages; search them by reference number.
+- FinRights cites the 2022 credit-card Master Direction and the 2026 e-mandate framework. RBI updates and consolidates its directions, so check whether a newer one applies.
+- The duplicate-debit card cites the 2017 customer-liability circular only for debits you did not authorise.
+- Without a key, the replay screen is picked by keywords in the question.
+- Live mode has not been tested against Thesys in this repo.
+
 ## Hackathon Goal
 
 Build a working product flow for the 7-day AI builders hackathon:
