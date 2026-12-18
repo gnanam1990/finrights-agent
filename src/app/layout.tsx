@@ -28,7 +28,13 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <footer className="border-t border-[#d8d2c3] bg-[#f7f5f0] px-6 py-4 text-center text-xs text-[#5f5a50]">
+          Not legal advice. FinRights shows synthetic demo statements only; do not enter real card, account or personal
+          details. Nothing is sent or filed for you.
+        </footer>
+      </body>
     </html>
   );
 }
