@@ -60,7 +60,9 @@ Checks: `npm run lint`, `npm run typecheck`, `npm test` (vitest), `npm run build
 
 **Limits, honestly.**
 
-- No upload or PDF parsing yet. The parser reads statement text, and the demo ships one synthetic statement.
+- Upload (`/upload`) reads a CSV or text export in the browser only. Nothing is sent, uploaded or saved, and the case is gone on reload. A CSV needs Date, Description and either Amount with a Type (DR/CR) column or Debit and Credit columns; the text export uses the sample's `DATE|DESCRIPTION|DR/CR|AMOUNT` layout. A synthetic sample is at `public/samples/finrights-synthetic-statement.csv`.
+- PDF and screenshots are not read: no small library makes PDF table extraction reliable, so a PDF gets a clear message and the synthetic sample instead.
+- The Ask panel works on the built-in synthetic case (`SYN-1001`) only, not on an uploaded file.
 - There is no database, no auth and no email. Nothing can be sent.
 - The bank-reply state is not tracked. The timeline assumes no reply was received after the synthetic complaint date of 25 Nov 2026.
 - Rule summaries are plain-language paraphrases of the cited RBI documents. Check the current text on rbi.org.in before relying on them. The source links go to RBI index pages; search them by reference number.

@@ -1,6 +1,11 @@
 import Link from "next/link";
+import { StatementUploader } from "./uploader";
 
-const acceptedFiles = ["PDF statement", "PNG screenshot", "JPG screenshot"];
+const acceptedFiles = [
+  "CSV export with Date, Description, Type (DR/CR) and Amount columns",
+  "CSV export with Debit and Credit columns",
+  "Text export in the sample's DATE|DESCRIPTION|DR/CR|AMOUNT layout",
+];
 
 export default function UploadPage() {
   return (
@@ -12,33 +17,22 @@ export default function UploadPage() {
 
         <header className="mt-8 border-b border-[#d8d2c3] pb-6">
           <p className="text-sm font-semibold uppercase tracking-[0.12em] text-[#7b4c38]">
-            Day 1
+            Upload
           </p>
           <h1 className="mt-3 text-3xl font-semibold">
             Upload statement for parsing
           </h1>
           <p className="mt-3 max-w-2xl text-[#5f5a50]">
-            This page is the Day 1 entry point. The next build step is wiring
-            this interface to PDF parsing and OCR fallback.
+            Pick a CSV or text export of a card statement. FinRights reads it in
+            this browser tab, lists the transactions and runs the same fixed
+            dispute rules as the demo case. PDF and screenshots are not read yet.
           </p>
         </header>
 
         <section className="mt-8 grid gap-6 lg:grid-cols-[1fr_320px]">
-          <div className="rounded-lg border border-dashed border-[#9f9788] bg-white p-8">
-            <div className="flex min-h-72 flex-col items-center justify-center text-center">
-              <p className="text-lg font-semibold">Drop statement here</p>
-              <p className="mt-2 max-w-md text-sm leading-6 text-[#666052]">
-                Upload a bank statement or credit-card statement. Parsed
-                transactions will appear in a review table before dispute
-                analysis begins.
-              </p>
-              <button className="mt-6 rounded-md bg-[#315d64] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#25484d]">
-                Choose File
-              </button>
-            </div>
-          </div>
+          <StatementUploader />
 
-          <aside className="rounded-lg border border-[#d8d2c3] bg-white p-5">
+          <aside className="self-start rounded-lg border border-[#d8d2c3] bg-white p-5">
             <h2 className="text-base font-semibold">Accepted files</h2>
             <ul className="mt-4 space-y-3">
               {acceptedFiles.map((file) => (
@@ -51,6 +45,10 @@ export default function UploadPage() {
               ))}
             </ul>
             <p className="mt-5 text-sm leading-6 text-[#666052]">
+              Up to 256 KB and 500 transactions. Card and account numbers are
+              cut to their last four digits. Not legal advice.
+            </p>
+            <p className="mt-3 text-sm leading-6 text-[#666052]">
               Official filings stay human-approved. This app assists with
               investigation, drafting, and tracking.
             </p>

@@ -1,16 +1,16 @@
 # Burn The Chat post draft: FinRights
 
-> Draft only. Not posted. Fill in the video link and teammates before posting.
+> Draft only. Not posted. Replace the video placeholder and fill in teammates before posting.
 
 **Name:** FinRights
 
 **One-liner:** Ask about your card statement and get the right screen, not a chat reply: dispute cards with the RBI rule, an evidence checklist, a draft complaint you send yourself, and the date the Ombudsman step unlocks.
 
-**Track:** Application
+**Track:** Slow Burn (Application)
 
 **Repo:** https://github.com/gnanam1990/finrights-agent
 
-**Video:** [link to come]
+**Video:** https://youtu.be/VIDEO_ID_TO_COME (placeholder: replace with the YouTube or Loom link)
 
 **Teammates:** [names and handles to come]
 
@@ -21,6 +21,15 @@ FinRights reads an Indian credit-card statement and finds charges worth disputin
 You ask a question, and OpenUI builds the screen for it. The model only picks and orders components. FinRights code supplies every amount, date and RBI citation, and fills the letter from a template. The model cannot send anything, promise a refund, or open the Ombudsman step early. Without a key, a labelled replay screen built in code takes its place.
 
 Not legal advice. The demo uses synthetic data only.
+
+## X post
+
+FinRights: ask about your card statement and get a screen, not a chat reply: dispute cards citing the RBI rule, an evidence list and a draft complaint you send yourself. Built with @openuidev for #BurnTheChat. Synthetic data only.
+
+https://github.com/gnanam1990/finrights-agent
+https://youtu.be/VIDEO_ID_TO_COME
+
+(Under 280 characters with X counting each link as 23. Replace the video placeholder before posting.)
 
 ## 1-minute video script
 
